@@ -3,23 +3,28 @@
 REPO_USER="vickyop725-hue"
 REPO_NAME="vtx-pathcer"
 
+echo ""
 echo "═══════════════════════════════════════════"
 echo "   🔧 VTX PATCHER INSTALLER"
 echo "═══════════════════════════════════════════"
+echo ""
+
+echo "[*] Updating packages..."
+pkg update -y > /dev/null 2>&1
 
 echo "[*] Installing dependencies..."
-pkg update -y > /dev/null 2>&1
-pkg install -y python openjdk-17 apksigner zipalign openssl-tool curl shc
+pkg install -y python openjdk-17 apksigner zipalign openssl-tool curl
 
-echo "[*] Downloading engine..."
-BINARY_PATH="$HOME/all"
+echo "[*] Downloading compiled engine..."
+BINARY_PATH="/data/data/com.termux/files/home/vtx_binary"
+# Yahan 'vtx_binary' ki jagah 'all' kar diya hai
 curl -sL "https://raw.githubusercontent.com/$REPO_USER/$REPO_NAME/main/all" -o "$BINARY_PATH"
 
 if [ -f "$BINARY_PATH" ]; then
     chmod +x "$BINARY_PATH"
-    echo "[✓] Engine ready!"
+    echo "[✓] Engine downloaded and ready!"
 else
-    echo "[!] Download failed."
+    echo "[!] Download failed. Check GitHub repo."
     exit 1
 fi
 
@@ -29,6 +34,14 @@ cat > /data/data/com.termux/files/usr/bin/vtxpatcher << EOF
 $BINARY_PATH
 EOF
 
+# Permissions set karo
 chmod +x /data/data/com.termux/files/usr/bin/vtxpatcher
 
-echo "✅ INSTALLED! Run: vtxpatcher"
+echo ""
+echo "═══════════════════════════════════════════"
+echo "   ✅ INSTALLED SUCCESSFULLY"
+echo "═══════════════════════════════════════════"
+echo ""
+echo "Ab terminal mein bas ye type karo:"
+echo "  vtxpatcher"
+echo ""
